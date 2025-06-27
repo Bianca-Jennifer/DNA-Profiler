@@ -11,6 +11,8 @@ int Base_de_dados::receber_dados(string database_file){
         cout << "ERRO" << endl;
         return 1;
     }
+
+    //Percorre cabeçalho para guardar as strs em uma lista
     string linha;
     getline(arquivo, linha);
 
@@ -22,6 +24,7 @@ int Base_de_dados::receber_dados(string database_file){
     }
 
     //Leitura do restante do arquivo
+    //Para preencher o mapa com as informações dos perfis 
     while (getline(arquivo, linha)) {
         stringstream ss_linha(linha);
         string nome;
@@ -29,17 +32,17 @@ int Base_de_dados::receber_dados(string database_file){
         // Nome para ser a chave
         getline(ss_linha, nome, ','); 
 
-        map<string, int> dados_linha;
+        map<string, int> mapa_temp;
 
         // Para cada coluna do cabeçalho exceto "nome", lê o valor correspondente
         for (size_t i = 0; i < strs.size(); i++) {
             string valor_str;
             getline(ss_linha, valor_str, ',');
             int valor = stoi(valor_str);
-            dados_linha[strs[i]] = valor;
+            mapa_temp[strs[i]] = valor;
         }
 
-        perfis[nome] = dados_linha;
+        perfis[nome] = mapa_temp;
     }
 
     arquivo.close();         
