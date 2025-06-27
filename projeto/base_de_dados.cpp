@@ -26,18 +26,18 @@ int Base_de_dados::receber_dados(string database_file){
     //Leitura do restante do arquivo
     //Para preencher o mapa com as informações dos perfis 
     while (getline(arquivo, linha)) {
-        stringstream ss_linha(linha);
+        stringstream ss2(linha);
         string nome;
 
         // Nome para ser a chave
-        getline(ss_linha, nome, ','); 
+        getline(ss2, nome, ','); 
 
         map<string, int> mapa_temp;
 
         // Para cada coluna do cabeçalho exceto "nome", lê o valor correspondente
         for (size_t i = 0; i < strs.size(); i++) {
             string valor_str;
-            getline(ss_linha, valor_str, ',');
+            getline(ss2, valor_str, ',');
             int valor = stoi(valor_str);
             mapa_temp[strs[i]] = valor;
         }
