@@ -78,3 +78,7 @@ void Base_de_dados::exibir_perfis(){
     cout << "}" << endl;
     }
 }
+
+vector<string> Base_de_dados::getVector(){
+    return strs;
+}

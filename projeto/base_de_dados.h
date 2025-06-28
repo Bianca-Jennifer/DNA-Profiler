@@ -16,6 +16,8 @@ class Base_de_dados {
         void exibir_strs();
         void exibir_perfis();
 
+        vector<string> getVector();
+
 };
 
 #endif 
