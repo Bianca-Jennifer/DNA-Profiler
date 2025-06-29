@@ -2,6 +2,10 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <windows.h>
+
+const string VERMELHO = "\033[31m";
+const string RESET = "\033[0m";
 
 int Amostra::montar_perfil(vector<string> strs, string dna_sequence_file){
     ifstream arquivo(dna_sequence_file);
@@ -13,6 +17,7 @@ int Amostra::montar_perfil(vector<string> strs, string dna_sequence_file){
 
     string linha;
     getline(arquivo, linha);
+    amostra_recebida = linha;
 
     vector<string>::iterator it = strs.begin();
 
@@ -27,16 +32,30 @@ int Amostra::montar_perfil(vector<string> strs, string dna_sequence_file){
 
 int Amostra::contar_sequencia(string str, string linha){
     size_t pos = 0;
+    size_t pos_inicio = 0;
+    size_t pos_final = 0;
+    size_t inicio_maior_ocorrencia = 0;
+    size_t final_maior_ocorrencia = 0;
     int maior_ocorrencia = 0;
     
-    for(; pos < linha.length();){
+    for(; pos < amostra_recebida.length();){
         int contador = 0;
-        while((linha.substr(pos, str.length())) == str){
+        int condicao = 0;
+        while((amostra_recebida.substr(pos, str.length())) == str){
+            if(condicao == 0){
+                pos_inicio = pos;
+                condicao = 1;
+            }
+
             contador++;
             pos += str.length();
+            pos_final = pos;
+
         }
 
         if(contador > maior_ocorrencia){
+            inicio_maior_ocorrencia = pos_inicio;
+            final_maior_ocorrencia = pos_final;
             maior_ocorrencia = contador;
         }
 
@@ -44,6 +63,10 @@ int Amostra::contar_sequencia(string str, string linha){
             pos++;
         }
     }
+
+    amostra_recebida.insert(final_maior_ocorrencia, RESET);
+    amostra_recebida.insert(inicio_maior_ocorrencia, VERMELHO);
+
 
     return maior_ocorrencia;
 }
@@ -59,4 +82,8 @@ void Amostra::exibir_perfil(){
 
 map<string, int> Amostra::getAmostra() {
     return amostra;
+}
+
+string Amostra::getAmostraRecebida(){
+    return amostra_recebida;
 }
