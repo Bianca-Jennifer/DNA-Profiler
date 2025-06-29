@@ -2,6 +2,7 @@
 #include "base_de_dados.h"
 #include "amostra.h"
 #include "saidas.h"
+#include <windows.h>
 using namespace std;
 
 int main(int argc, char* argv[]) {
@@ -17,15 +18,14 @@ int main(int argc, char* argv[]) {
     //Objeto e chamada de métodos da classe Base_de_dados
     Base_de_dados teste;
     teste.receber_dados(database_file);
-    teste.exibir_strs();
-    teste.exibir_perfis();
 
     Amostra dna;
     dna.montar_perfil(teste.getVector(), dna_sequence_file);
-    dna.exibir_perfil();
 
     Saidas saida;
+
     string resultado = teste.comparar(dna.getAmostra());
-    saida.exibir_resultado(resultado);
+    saida.exibir_resultado(resultado, dna);
+
     return 0;
 }
