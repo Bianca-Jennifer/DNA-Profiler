@@ -14,6 +14,7 @@ class Amostra{
         int montar_perfil(vector<string> strs, string arquivo);
         int contar_sequencia(string str, string linha);
         void exibir_perfil();
+        map<string, int> getAmostra();
 };
 
 int contar_sequencia(string str, string dna_sequence_file);

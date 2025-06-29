@@ -82,3 +82,27 @@ void Base_de_dados::exibir_perfis(){
 vector<string> Base_de_dados::getVector(){
     return strs;
 }
+
+string Base_de_dados:: comparar(map<string, int> amostra){
+    map<string, map<string, int>>::iterator it= perfis.begin();
+
+    for(; it != perfis.end(); it++){
+        string nome = it->first;
+        map<string, int> perfil_temp = it->second; 
+        bool comparacao = true;
+
+        vector<string>::iterator it_str=strs.begin(); 
+        for(; it_str != strs.end(); it_str++ ){
+        string str = *it_str;
+        if(perfil_temp[str] != amostra[str]){ 
+            comparacao = false;
+            break;
+        }
+    }
+    if(comparacao==true){
+        return nome;
+    }
+  }
+      return "nao encontrou";
+
+}

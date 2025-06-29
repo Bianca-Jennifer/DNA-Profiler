@@ -56,3 +56,7 @@ void Amostra::exibir_perfil(){
         cout << it->first << ": " << it->second << endl;
     }
 }
+
+map<string, int> Amostra::getAmostra() {
+    return amostra;
+}
