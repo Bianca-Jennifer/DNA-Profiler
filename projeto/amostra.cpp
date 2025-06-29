@@ -4,7 +4,8 @@
 #include <sstream>
 #include <windows.h>
 
-const string VERMELHO = "\033[31m";
+const string VERDE = "\033[1;32m";
+//const string CIANO = "\033[37;46m";
 const string RESET = "\033[0m";
 
 int Amostra::montar_perfil(vector<string> strs, string dna_sequence_file){
@@ -65,7 +66,7 @@ int Amostra::contar_sequencia(string str, string linha){
     }
 
     amostra_recebida.insert(final_maior_ocorrencia, RESET);
-    amostra_recebida.insert(inicio_maior_ocorrencia, VERMELHO);
+    amostra_recebida.insert(inicio_maior_ocorrencia, VERDE);
 
 
     return maior_ocorrencia;

@@ -18,19 +18,14 @@ int main(int argc, char* argv[]) {
     //Objeto e chamada de métodos da classe Base_de_dados
     Base_de_dados teste;
     teste.receber_dados(database_file);
-    teste.exibir_strs();
-    teste.exibir_perfis();
 
     Amostra dna;
     dna.montar_perfil(teste.getVector(), dna_sequence_file);
-    dna.exibir_perfil();
 
     Saidas saida;
+
     string resultado = teste.comparar(dna.getAmostra());
-    saida.exibir_resultado(resultado);
+    saida.exibir_resultado(resultado, dna);
 
-    cout << dna.getAmostraRecebida() << endl;
-
-    //system("color 3");
     return 0;
 }
