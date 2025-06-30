@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
     Saidas saida;
 
     string resultado = teste.comparar(dna.getAmostra());
-    saida.exibir_resultado(resultado, dna);
+    saida.exibir_resultado(resultado, dna, database_file, dna_sequence_file);
 
     return 0;
 }

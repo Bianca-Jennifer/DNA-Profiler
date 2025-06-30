@@ -2,17 +2,35 @@
 #include "saidas.h"
 #include <string>
 #include "amostra.h"
+#include <unistd.h>
 using namespace std;
 
 
-
-void Saidas::exibir_resultado(string resultado, Amostra dna) {
+void Saidas::exibir_resultado(string resultado, Amostra dna, string database_file, string dna_sequence_file) {
     cout << string(160, '=');
     cout << string(70, ' ') << "BEM-VINDO AO C++ DNA PROFILER " << endl;
     cout << string(67, ' ') << "Copyright (C) 2025, BFL" << endl;
     cout << string(160, '=');
     cout << endl;
     cout << endl;
+
+    /* vamos modificar ainda*/
+    cout << "Aguarde um momento, estamos carreganto a Base de Dados" << " [" << database_file << " ]";
+
+    for (int i = 0; i < 3; i++) {
+        usleep(500 * 1000);
+        cout << ".";
+    }
+    cout <<"\033[1;32m[Ok]\033[0m" << endl;
+
+    cout << "Quase pronto! Estamos analisando a Amostra comparando com a Base de Dados" << " [" << dna_sequence_file << " ]";
+    
+    for (int i = 0; i < 3; i++) {
+        usleep(400 * 1000);
+        cout << ".";
+    }
+    cout << "\033[1;32m[Ok]\033[0m" << endl << endl;
+    /*------------------------------------*/
 
     if (resultado == "nao encontrou") {
         cout << "\033[1;31mDesculpe, nenhum DNA compatível foi encontrado em nossa base de dados.\n\033[0m";
