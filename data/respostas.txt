@@ -1,4 +1,4 @@
-Rode seu programa: ./dnaprofiler -d data/small/database.csv -s data/small/1.txt. Sua saída deve ser: Bob.
+Rode seu programa: cle./dnaprofiler -d data/small/database.csv -s data/small/1.txt. Sua saída deve ser: Bob.
 Rode seu programa: ./dnaprofiler -d data/small/database.csv -s data/small/2.txt. Sua saída deve ser: No match.
 Rode seu programa: ./dnaprofiler -d data/small/database.csv -s data/small/3.txt. Sua saída deve ser: No match.
 Rode seu programa: ./dnaprofiler -d data/small/database.csv -s data/small/4.txt. Sua saída deve ser: Alice.

@@ -2,7 +2,7 @@
 #include "base_de_dados.h"
 #include "amostra.h"
 #include "saidas.h"
-#include <windows.h>
+
 using namespace std;
 
 int main(int argc, char* argv[]) {
