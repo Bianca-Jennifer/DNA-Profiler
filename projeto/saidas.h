@@ -7,7 +7,7 @@ using namespace std;
 
 class Saidas {
     public:
-        void exibir_resultado(string resultado, Amostra dna);
+        void exibir_resultado(string resultado, Amostra dna, string database_file, string dna_sequence_file);
 };
 
 

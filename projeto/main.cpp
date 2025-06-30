@@ -2,7 +2,7 @@
 #include "base_de_dados.h"
 #include "amostra.h"
 #include "saidas.h"
-#include <windows.h>
+
 using namespace std;
 
 int main(int argc, char* argv[]) {
@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
     Saidas saida;
 
     string resultado = teste.comparar(dna.getAmostra());
-    saida.exibir_resultado(resultado, dna);
+    saida.exibir_resultado(resultado, dna, database_file, dna_sequence_file);
 
     return 0;
 }
