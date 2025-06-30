@@ -2,7 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <windows.h>
+
 
 const string VERDE = "\033[1;32m";
 //const string CIANO = "\033[37;46m";
