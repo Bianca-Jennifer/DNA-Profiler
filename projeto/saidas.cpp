@@ -34,16 +34,15 @@ void Saidas::exibir_resultado(string resultado, Amostra dna, string database_fil
     cout << "\033[1;32m [Ok]\033[0m" << endl << endl;
 
     // BARRA DE CARREGAMENTO
-    cout << "Carregando... [===========";
-    this_thread::sleep_for(std::chrono::milliseconds(500));
-    cout << "===========";
-    this_thread::sleep_for(std::chrono::milliseconds(500));
-    cout << "===================";
-    this_thread::sleep_for(std::chrono::milliseconds(500));
-    cout << "=============]" << endl;
-    this_thread::sleep_for(std::chrono::milliseconds(500));
+    cout << "[";
+    for (int i = 0; i < 10; ++i) {
+        this_thread::sleep_for(chrono::milliseconds(500));
+        cout << "\033[1;32m##########\033[0m";
+        cout.flush();
+    }
+    cout << "] \033[1;32mConcluído!\033[0m" << endl;
 
-    this_thread::sleep_for(std::chrono::milliseconds(500));
+    cout << endl;
 
     if (resultado == "nao encontrou") {
         cout << "\033[1;31mDesculpe, nenhum DNA compatível foi encontrado em nossa base de dados.\n\033[0m";
