@@ -18,21 +18,32 @@ void Saidas::exibir_resultado(string resultado, Amostra dna, string database_fil
 
     /* vamos modificar ainda*/
     cout << "Aguarde um momento, estamos carreganto a Base de Dados" << " [" << database_file << " ]";
-
-    for (int i = 0; i < 3; i++) {
-        this_thread::sleep_for(std::chrono::milliseconds(500));
-        cout << ".";
-    }
-    cout <<"\033[1;32m[Ok]\033[0m" << endl;
-
-    cout << "Quase pronto! Estamos analisando a Amostra comparando com a Base de Dados" << " [" << dna_sequence_file << " ]";
-    
     for (int i = 0; i < 3; i++) {
         this_thread::sleep_for(std::chrono::milliseconds(400));
         cout << ".";
     }
-    cout << "\033[1;32m[Ok]\033[0m" << endl << endl;
-    /*------------------------------------*/
+    cout <<"\033[1;32m [Ok]\033[0m" << endl;
+
+    this_thread::sleep_for(std::chrono::milliseconds(500));
+
+    cout << "Quase pronto! Estamos analisando a Amostra comparando com a Base de Dados" << " [" << dna_sequence_file << " ]";
+    for (int i = 0; i < 3; i++) {
+        this_thread::sleep_for(std::chrono::milliseconds(400));
+        cout << ".";
+    }
+    cout << "\033[1;32m [Ok]\033[0m" << endl << endl;
+
+    // BARRA DE CARREGAMENTO
+    cout << "Carregando... [===========";
+    this_thread::sleep_for(std::chrono::milliseconds(500));
+    cout << "===========";
+    this_thread::sleep_for(std::chrono::milliseconds(500));
+    cout << "===================";
+    this_thread::sleep_for(std::chrono::milliseconds(500));
+    cout << "=============]" << endl;
+    this_thread::sleep_for(std::chrono::milliseconds(500));
+
+    this_thread::sleep_for(std::chrono::milliseconds(500));
 
     if (resultado == "nao encontrou") {
         cout << "\033[1;31mDesculpe, nenhum DNA compatível foi encontrado em nossa base de dados.\n\033[0m";
