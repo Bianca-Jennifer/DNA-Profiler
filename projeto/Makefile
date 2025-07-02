@@ -14,5 +14,17 @@ base_de_dados.o: base_de_dados.cpp base_de_dados.h
 saidas.o: saidas.cpp saidas.h
 	g++ -c saidas.cpp
 
+teste1:
+	./dnaprofiler -d ../data/small/database.csv -s ../data/small/1.txt
+
+teste2:
+	./dnaprofiler -d ../data/small/database.csv -s ../data/small/2.txt
+
+teste3:
+	./dnaprofiler -d ../data/small/database.csv -s ../data/small/3.txt
+
+teste4:
+	./dnaprofiler -d ../data/small/database.csv -s ../data/small/4.txt
+
 clean:
 	rm -f dnaprofiler *.o
