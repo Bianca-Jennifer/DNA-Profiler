@@ -20,7 +20,7 @@ void Saidas::exibir_resultado(string resultado, Amostra dna, string database_fil
     cout << "Aguarde um momento, estamos carreganto a Base de Dados" << " [" << database_file << " ]";
 
     for (int i = 0; i < 3; i++) {
-        this_thread::sleep_for(std::chrono::milliseconds(500));
+        this_thread::sleep_for(chrono::milliseconds(500));
         cout << ".";
     }
     cout <<"\033[1;32m[Ok]\033[0m" << endl;
@@ -28,7 +28,7 @@ void Saidas::exibir_resultado(string resultado, Amostra dna, string database_fil
     cout << "Quase pronto! Estamos analisando a Amostra comparando com a Base de Dados" << " [" << dna_sequence_file << " ]";
     
     for (int i = 0; i < 3; i++) {
-        this_thread::sleep_for(std::chrono::milliseconds(400));
+        this_thread::sleep_for(chrono::milliseconds(400));
         cout << ".";
     }
     cout << "\033[1;32m[Ok]\033[0m" << endl << endl;
