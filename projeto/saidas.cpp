@@ -16,25 +16,24 @@ void Saidas::exibir_resultado(string resultado, Amostra dna, string database_fil
     cout << endl;
     cout << endl;
 
-    /* vamos modificar ainda*/
+    
     cout << "Aguarde um momento, estamos carregando a Base de Dados" << " [" << database_file << " ]";
     for (int i = 0; i < 3; i++) {
-        this_thread::sleep_for(std::chrono::milliseconds(400));
+        this_thread::sleep_for(chrono::milliseconds(500));
         cout << ".";
+        cout.flush();
     }
     cout <<"\033[1;32m [Ok]\033[0m" << endl;
 
-    this_thread::sleep_for(std::chrono::milliseconds(500));
-
     cout << "Quase pronto! Estamos analisando a Amostra comparando com a Base de Dados" << " [" << dna_sequence_file << " ]";
     for (int i = 0; i < 3; i++) {
-        this_thread::sleep_for(std::chrono::milliseconds(400));
+        this_thread::sleep_for(chrono::milliseconds(400));
         cout << ".";
+        cout.flush();
     }
     cout << "\033[1;32m [Ok]\033[0m" << endl << endl;
 
-    // BARRA DE CARREGAMENTO
-    cout << "Carregando resultado..." << endl;
+    cout << "Gerando resultado..." << endl;
     cout << "[";
     for (int i = 0; i < 10; ++i) {
         this_thread::sleep_for(chrono::milliseconds(500));
