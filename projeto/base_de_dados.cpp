@@ -49,36 +49,6 @@ int Base_de_dados::receber_dados(string database_file){
     return 0;
 }
 
-void Base_de_dados::exibir_strs(){
-    vector<std::string>::iterator it = strs.begin();
-    cout << "STRS GUARDADOS:\n";
-    for(; it != strs.end(); ++it) {
-        std::cout << *it << std::endl;  
-    }
-    cout << "\n";
-}
-
-void Base_de_dados::exibir_perfis(){
-    map<string, map<string, int>>::iterator it = perfis.begin();
-
-    cout << "Perfis:\n";
-    for(; it != perfis.end(); ++it){
-        cout << it->first << ": {";
-
-        map<string, int>::iterator it_segundo = it->second.begin();
-        int num = 1;
-        for (; it_segundo != it->second.end(); ++it_segundo) {
-            if (num == 0){ 
-                std::cout << "; ";
-            }    
-        cout << it_segundo->first << ":" << it_segundo->second;
-        num = 0;
-        }
-
-    cout << "}" << endl;
-    }
-}
-
 vector<string> Base_de_dados::getVector(){
     return strs;
 }

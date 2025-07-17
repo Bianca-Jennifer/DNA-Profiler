@@ -14,7 +14,6 @@ class Amostra{
     public:
         int montar_perfil(vector<string> strs, string arquivo);
         int contar_sequencia(string str, string linha);
-        void exibir_perfil();
         map<string, int> getAmostra();
         string getAmostraRecebida();
 };

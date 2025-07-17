@@ -13,8 +13,6 @@ class Base_de_dados {
 
     public:
         int receber_dados(string database_file);
-        void exibir_strs();
-        void exibir_perfis();
         vector<string> getVector();
         string comparar(map<string, int> amostra); //no metodo de comparar, vamos receber o mapa da amostra como paramentro
 
