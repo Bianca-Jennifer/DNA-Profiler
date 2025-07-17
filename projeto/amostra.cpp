@@ -72,15 +72,6 @@ int Amostra::contar_sequencia(string str, string linha){
     return maior_ocorrencia;
 }
 
-void Amostra::exibir_perfil(){
-    map<string, int>::iterator it = amostra.begin();
-
-    cout << "Perfil:\n";
-    for(; it != amostra.end(); ++it){
-        cout << it->first << ": " << it->second << endl;
-    }
-}
-
 map<string, int> Amostra::getAmostra() {
     return amostra;
 }
